@@ -2127,6 +2127,31 @@ class TestImageChooserView(WagtailTestUtils, TestCase):
         for attr, expected_value in expected_attributes.items():
             self.assertEqual(file_input.get(attr), expected_value)
 
+    def test_results_are_rendered_as_buttons(self):
+        image = Image.objects.create(title="Choose me", file=get_test_image_file())
+        chosen_url = reverse("wagtailimages_chooser:chosen", args=(image.pk,))
+
+        # The list layout has two choices per image: the preview and the title
+        for layout, expected_count in (("grid", 1), ("list", 2)):
+            with self.subTest(layout=layout):
+                response = self.get({"layout": layout})
+                self.assertEqual(response.status_code, 200)
+                soup = self.get_soup(response.json()["html"])
+                choices = soup.select("[data-chooser-modal-choice]")
+                self.assertEqual(len(choices), expected_count)
+
+                # The choices should be buttons, so that the 'chosen' view's
+                # JSON response can't be opened in a new tab via the browser's
+                # native link behaviour (e.g. middle-click).
+                for choice in choices:
+                    self.assertEqual(choice.name, "button")
+                    self.assertEqual(choice["type"], "button")
+                    self.assertIsNone(choice.get("href"))
+                    self.assertEqual(
+                        choice["data-chooser-modal-choice-url"].split("?")[0],
+                        chosen_url,
+                    )
+
     def test_simple_with_collection_nesting(self):
         root_collection = Collection.get_first_root_node()
         evil_plans = root_collection.add_child(name="Evil plans")
