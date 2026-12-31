@@ -36,7 +36,7 @@
             {% for task in tasks %}
                 <tr>
                     <td class="title">
-                        <div class="title-wrapper"><a href="{% url 'wagtailadmin_workflows:task_chosen' task.id %}" class="task-choice">{{ task.name }}</a></div>
+                        <div class="title-wrapper"><button type="button" data-chooser-modal-choice-url="{% url 'wagtailadmin_workflows:task_chosen' task.id %}" class="task-choice">{{ task.name }}</button></div>
                     </td>
                     {% if search_form.specific_task_model_selected %}
                         {# TODO #}

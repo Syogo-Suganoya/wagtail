@@ -23,8 +23,10 @@ const TASK_CHOOSER_MODAL_ONLOAD_HANDLERS = {
     const form = $('form.task-search', modal.body)[0];
 
     function ajaxifyLinks(context) {
-      $('a.task-choice', context).on('click', function handleClick() {
-        modal.loadUrl(this.href);
+      $('.task-choice', context).on('click', function handleClick() {
+        // Choices are rendered as buttons (with the URL in a data attribute),
+        // but may still be links in customized templates
+        modal.loadUrl(this.dataset.chooserModalChoiceUrl || this.href);
         return false;
       });
 
