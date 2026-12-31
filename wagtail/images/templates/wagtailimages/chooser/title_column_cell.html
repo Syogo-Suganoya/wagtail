@@ -3,7 +3,7 @@
 
 {% block title %}
     {% if link_url %}
-        <a data-chooser-modal-choice href="{{ link_url }}">{{ value }}</a>
+        <button type="button" data-chooser-modal-choice data-chooser-modal-choice-url="{{ link_url }}">{{ value }}</button>
     {% else %}
         {{ value }}
     {% endif %}

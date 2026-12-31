@@ -19,10 +19,10 @@
                             </h3>
                         </label>
                     {% else %}
-                        <a data-chooser-modal-choice class="image-choice" title="{% if collections %}{{ image.collection.name }} » {% endif %}{{ image.title }}" href="{{ image.chosen_url }}">
-                            <div class="image">{% image image max-165x165 class="show-transparency" %}</div>
-                            <h3>{{ image.title|ellipsistrim:60 }}</h3>
-                        </a>
+                        <button type="button" data-chooser-modal-choice data-chooser-modal-choice-url="{{ image.chosen_url }}" class="image-choice" title="{% if collections %}{{ image.collection.name }} » {% endif %}{{ image.title }}">
+                            <span class="image">{% image image max-165x165 class="show-transparency" %}</span>
+                            <span class="image-choice__title">{{ image.title|ellipsistrim:60 }}</span>
+                        </button>
                     {% endif %}
                 </li>
             {% endfor %}

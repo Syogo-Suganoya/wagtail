@@ -470,6 +470,31 @@ ul.listing {
   line-height: 0;
 }
 
+// Choices in the image chooser are buttons, but should look the same as the
+// links in the image listing.
+button.image-choice,
+button.image-choice--list {
+  background: transparent;
+  border: 0;
+  padding: 0;
+
+  .image {
+    display: block;
+  }
+}
+
+button.image-choice {
+  width: 100%;
+  font: inherit;
+  text-align: start;
+}
+
+.image-choice__title {
+  display: block;
+  color: theme('colors.text-label');
+  line-height: theme('lineHeight.tight');
+}
+
 // stylelint-disable-next-line no-duplicate-selectors
 ul.listing {
   border-top: 1px dashed theme('colors.border-field-default');
@@ -649,6 +674,10 @@ table.listing {
         .bulk-action-checkbox {
           float: inline-start;
           margin: -0.5em 0.5em 0.5em -0.75em;
+        }
+
+        .image-choice {
+          text-align: center;
         }
 
         .bulk-action-checkbox + .image-choice {
